@@ -106,9 +106,9 @@ namespace BackendCore.Data.Migrations
                         {
                             Id = 1L,
                             Code = "Add",
-                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(3199),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 43, 19, 491, DateTimeKind.Local).AddTicks(9681),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(3224),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 43, 19, 491, DateTimeKind.Local).AddTicks(9694),
                             NameAr = "اضافة",
                             NameEn = "Add"
                         },
@@ -116,9 +116,9 @@ namespace BackendCore.Data.Migrations
                         {
                             Id = 2L,
                             Code = "Edit",
-                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4000),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 43, 19, 492, DateTimeKind.Local).AddTicks(465),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4004),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 43, 19, 492, DateTimeKind.Local).AddTicks(469),
                             NameAr = "تعديل",
                             NameEn = "Edit"
                         },
@@ -126,9 +126,9 @@ namespace BackendCore.Data.Migrations
                         {
                             Id = 3L,
                             Code = "View",
-                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4006),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 43, 19, 492, DateTimeKind.Local).AddTicks(471),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4007),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 43, 19, 492, DateTimeKind.Local).AddTicks(472),
                             NameAr = "عرض",
                             NameEn = "View"
                         },
@@ -136,9 +136,9 @@ namespace BackendCore.Data.Migrations
                         {
                             Id = 4L,
                             Code = "Delete",
-                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4009),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 43, 19, 492, DateTimeKind.Local).AddTicks(474),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4009),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 43, 19, 492, DateTimeKind.Local).AddTicks(474),
                             NameAr = "حذف",
                             NameEn = "Delete"
                         });
@@ -180,9 +180,9 @@ namespace BackendCore.Data.Migrations
                         new
                         {
                             Id = 1L,
-                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 984, DateTimeKind.Local).AddTicks(2677),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 43, 19, 485, DateTimeKind.Local).AddTicks(4813),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 985, DateTimeKind.Local).AddTicks(947),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 43, 19, 486, DateTimeKind.Local).AddTicks(2748),
                             NameAr = "مدير",
                             NameEn = "Admin"
                         });
@@ -190,10 +190,9 @@ namespace BackendCore.Data.Migrations
 
             modelBuilder.Entity("BackendCore.Entities.Entities.Identity.User", b =>
                 {
-                    b.Property<long>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<long?>("CreatedById")
                         .HasColumnType("bigint");
@@ -243,14 +242,14 @@ namespace BackendCore.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1L,
-                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 986, DateTimeKind.Local).AddTicks(3249),
+                            Id = new Guid("abcc43c2-f7b8-4d70-8c1e-81bc61cb4518"),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 43, 19, 487, DateTimeKind.Local).AddTicks(5725),
                             Email = "Admin@admin.com",
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 986, DateTimeKind.Local).AddTicks(3257),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 43, 19, 487, DateTimeKind.Local).AddTicks(5733),
                             NameAr = "مدير",
                             NameEn = "Admin",
-                            Password = "AFuTbsz584V4/+fEvO3RUzc+13kilQBNt5nkKBhIEj3n4GcFkDBAHUsBQ3g/MTzp+g==",
+                            Password = "AFM++3iAmDI90bIhQnC+0cZx+Dp7SSr9nj//zyESXEjqN3A02eOxEpKnumJdBjxErQ==",
                             Phone = "01016670280",
                             RoleId = 1L,
                             UserName = "admin"

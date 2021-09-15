@@ -1,8 +1,9 @@
-﻿using BackendCore.Entities.Entities.Base;
+﻿using System;
+using BackendCore.Entities.Entities.Base;
 
 namespace BackendCore.Entities.Entities.Identity
 {
-    public class User : BaseEntity<long>
+    public class User : BaseEntity<Guid>
     {
         public string NameEn { get; set; }
         public string NameAr { get; set; }
