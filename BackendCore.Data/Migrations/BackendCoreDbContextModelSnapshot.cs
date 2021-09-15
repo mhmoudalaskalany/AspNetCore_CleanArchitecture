@@ -15,19 +15,18 @@ namespace BackendCore.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.1.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
+                .HasAnnotation("ProductVersion", "5.0.9")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            modelBuilder.Entity("BackendCore.Entities.Entities.Permission", b =>
+            modelBuilder.Entity("BackendCore.Entities.Entities.Business.Attachment", b =>
                 {
-                    b.Property<long>("Id")
-                        .HasColumnType("bigint");
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(255)")
-                        .HasMaxLength(255);
+                    b.Property<string>("AttachmentDisplaySize")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<long?>("CreatedById")
                         .HasColumnType("bigint");
@@ -35,7 +34,52 @@ namespace BackendCore.Data.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<bool?>("IsDeleted")
+                    b.Property<string>("Extension")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("FileId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPublic")
+                        .HasColumnType("bit");
+
+                    b.Property<long?>("ModifiedById")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Size")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Attachments");
+                });
+
+            modelBuilder.Entity("BackendCore.Entities.Entities.Identity.Permission", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<long?>("CreatedById")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<long?>("ModifiedById")
@@ -62,9 +106,9 @@ namespace BackendCore.Data.Migrations
                         {
                             Id = 1L,
                             Code = "Add",
-                            CreatedDate = new DateTime(2020, 6, 27, 16, 3, 54, 204, DateTimeKind.Local).AddTicks(5132),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(3199),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2020, 6, 27, 16, 3, 54, 204, DateTimeKind.Local).AddTicks(5163),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(3224),
                             NameAr = "اضافة",
                             NameEn = "Add"
                         },
@@ -72,9 +116,9 @@ namespace BackendCore.Data.Migrations
                         {
                             Id = 2L,
                             Code = "Edit",
-                            CreatedDate = new DateTime(2020, 6, 27, 16, 3, 54, 204, DateTimeKind.Local).AddTicks(8889),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4000),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2020, 6, 27, 16, 3, 54, 204, DateTimeKind.Local).AddTicks(8899),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4004),
                             NameAr = "تعديل",
                             NameEn = "Edit"
                         },
@@ -82,9 +126,9 @@ namespace BackendCore.Data.Migrations
                         {
                             Id = 3L,
                             Code = "View",
-                            CreatedDate = new DateTime(2020, 6, 27, 16, 3, 54, 204, DateTimeKind.Local).AddTicks(8937),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4006),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2020, 6, 27, 16, 3, 54, 204, DateTimeKind.Local).AddTicks(8938),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4007),
                             NameAr = "عرض",
                             NameEn = "View"
                         },
@@ -92,15 +136,15 @@ namespace BackendCore.Data.Migrations
                         {
                             Id = 4L,
                             Code = "Delete",
-                            CreatedDate = new DateTime(2020, 6, 27, 16, 3, 54, 204, DateTimeKind.Local).AddTicks(8940),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4009),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2020, 6, 27, 16, 3, 54, 204, DateTimeKind.Local).AddTicks(8941),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 992, DateTimeKind.Local).AddTicks(4009),
                             NameAr = "حذف",
                             NameEn = "Delete"
                         });
                 });
 
-            modelBuilder.Entity("BackendCore.Entities.Entities.Role", b =>
+            modelBuilder.Entity("BackendCore.Entities.Entities.Identity.Role", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -113,7 +157,7 @@ namespace BackendCore.Data.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<bool?>("IsDeleted")
+                    b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<long?>("ModifiedById")
@@ -136,15 +180,15 @@ namespace BackendCore.Data.Migrations
                         new
                         {
                             Id = 1L,
-                            CreatedDate = new DateTime(2020, 6, 27, 16, 3, 54, 191, DateTimeKind.Local).AddTicks(2916),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 984, DateTimeKind.Local).AddTicks(2677),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2020, 6, 27, 16, 3, 54, 191, DateTimeKind.Local).AddTicks(7695),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 985, DateTimeKind.Local).AddTicks(947),
                             NameAr = "مدير",
                             NameEn = "Admin"
                         });
                 });
 
-            modelBuilder.Entity("BackendCore.Entities.Entities.User", b =>
+            modelBuilder.Entity("BackendCore.Entities.Entities.Identity.User", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -160,7 +204,7 @@ namespace BackendCore.Data.Migrations
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool?>("IsDeleted")
+                    b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<long?>("ModifiedById")
@@ -200,26 +244,169 @@ namespace BackendCore.Data.Migrations
                         new
                         {
                             Id = 1L,
-                            CreatedDate = new DateTime(2020, 6, 27, 16, 3, 54, 193, DateTimeKind.Local).AddTicks(7647),
+                            CreatedDate = new DateTime(2021, 9, 16, 2, 24, 1, 986, DateTimeKind.Local).AddTicks(3249),
                             Email = "Admin@admin.com",
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2020, 6, 27, 16, 3, 54, 193, DateTimeKind.Local).AddTicks(7670),
+                            ModifiedDate = new DateTime(2021, 9, 16, 2, 24, 1, 986, DateTimeKind.Local).AddTicks(3257),
                             NameAr = "مدير",
                             NameEn = "Admin",
-                            Password = "ALZ9PvYMXnnwSioWiMEDkNTNf2Vzdc/c5A9ir4Bgl90PohQfSrnSQLqyM9vK6Q7IZw==",
+                            Password = "AFuTbsz584V4/+fEvO3RUzc+13kilQBNt5nkKBhIEj3n4GcFkDBAHUsBQ3g/MTzp+g==",
                             Phone = "01016670280",
                             RoleId = 1L,
                             UserName = "admin"
                         });
                 });
 
-            modelBuilder.Entity("BackendCore.Entities.Entities.User", b =>
+            modelBuilder.Entity("BackendCore.Entities.Entities.Lookup.Action", b =>
                 {
-                    b.HasOne("BackendCore.Entities.Entities.Role", "Role")
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Code")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long?>("CreatedById")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<long?>("ModifiedById")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NameAr")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NameEn")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Actions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Code = "APPROVE",
+                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "موافقة",
+                            NameEn = "Approve"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Code = "REJECT",
+                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "رفض",
+                            NameEn = "Reject"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Code = "CLOSE",
+                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "إغلاق",
+                            NameEn = "Close"
+                        });
+                });
+
+            modelBuilder.Entity("BackendCore.Entities.Entities.Lookup.Status", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Code")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long?>("CreatedById")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<long?>("ModifiedById")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NameAr")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NameEn")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Statuses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Code = "ACTIVE",
+                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "فعال",
+                            NameEn = "Active"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Code = "IN-ACTIVE",
+                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "غير فعال",
+                            NameEn = "InActive"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Code = "SUSPENDED",
+                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "موقوف",
+                            NameEn = "Suspended"
+                        });
+                });
+
+            modelBuilder.Entity("BackendCore.Entities.Entities.Identity.User", b =>
+                {
+                    b.HasOne("BackendCore.Entities.Entities.Identity.Role", "Role")
                         .WithMany("Users")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("BackendCore.Entities.Entities.Identity.Role", b =>
+                {
+                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }
