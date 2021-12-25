@@ -299,7 +299,7 @@ namespace BackendCore.Data.Migrations
                             ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "مدير",
                             NameEn = "Admin",
-                            Password = "ALpf52Z9a5aHszZjvLE/g5byB8g9/mljVT2VjQZs/9AxVz27RoGqKphB/6zQxnICuA==",
+                            Password = "AOuJ6y3b2DdXnldZKhmMg+1SGckHI9eRATfrH+oYQSKnia3whEbUM38QJgdLKvPcAg==",
                             Phone = "01016670280",
                             RoleId = 1L,
                             UserName = "admin"
