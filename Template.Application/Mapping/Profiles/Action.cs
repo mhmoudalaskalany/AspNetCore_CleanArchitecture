@@ -14,6 +14,9 @@ namespace Template.Application.Mapping
 
             CreateMap<Action, AddActionDto>()
                 .ReverseMap();
+
+            CreateMap<Action, EditActionDto>()
+                .ReverseMap();
         }
     }
 }
