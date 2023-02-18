@@ -215,40 +215,44 @@ namespace Template.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            Code = "ADD",
                             CreatedById = "1",
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2023, 2, 19, 2, 54, 24, 266, DateTimeKind.Local).AddTicks(2496),
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "اضافة",
                             NameEn = "Add"
                         },
                         new
                         {
                             Id = 2,
+                            Code = "EDIT",
                             CreatedById = "1",
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2023, 2, 19, 2, 54, 24, 267, DateTimeKind.Local).AddTicks(5203),
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "تعديل",
                             NameEn = "Edit"
                         },
                         new
                         {
                             Id = 3,
+                            Code = "VIEW",
                             CreatedById = "1",
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2023, 2, 19, 2, 54, 24, 267, DateTimeKind.Local).AddTicks(5326),
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "عرض",
                             NameEn = "View"
                         },
                         new
                         {
                             Id = 4,
+                            Code = "DELETE",
                             CreatedById = "1",
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2023, 2, 19, 2, 54, 24, 267, DateTimeKind.Local).AddTicks(5365),
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "حذف",
                             NameEn = "Delete"
                         });
@@ -360,7 +364,7 @@ namespace Template.Infrastructure.Migrations
                             ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "مدير",
                             NameEn = "Admin",
-                            Password = "AHSRqviUhVnsr5xRcMvJP8IVTZ3JpUbVAsiuDeNs9XeRM9C7HyVARKMLVXKrNB2H+Q==",
+                            Password = "AKG0q+Sqbidh19i0YluYOE3wNvysuNRHyQp4Ceoj0YXQp2E9krSq/jGYi+IhS07/uA==",
                             Phone = "01016670280",
                             RoleId = 1,
                             UserName = "admin"
