@@ -17,7 +17,7 @@ namespace Template.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.2")
+                .HasAnnotation("ProductVersion", "7.0.13")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -364,7 +364,7 @@ namespace Template.Infrastructure.Migrations
                             ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "مدير",
                             NameEn = "Admin",
-                            Password = "AKG0q+Sqbidh19i0YluYOE3wNvysuNRHyQp4Ceoj0YXQp2E9krSq/jGYi+IhS07/uA==",
+                            Password = "ALcjzHUwEYmUesf3ZKrrmR9HZ8j+R/59i6sn6atBvRKbhpqtUhwiZYgm8/vULDb4Tg==",
                             Phone = "01016670280",
                             RoleId = 1,
                             UserName = "admin"
@@ -420,32 +420,35 @@ namespace Template.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Code = "APPROVE",
-                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "ADD",
+                            CreatedById = "1",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "إضافة",
+                            NameEn = "Add"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "APPROVE",
+                            CreatedById = "1",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "موافقة",
                             NameEn = "Approve"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 3,
                             Code = "REJECT",
-                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedById = "1",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             NameAr = "رفض",
                             NameEn = "Reject"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Code = "CLOSE",
-                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            NameAr = "إغلاق",
-                            NameEn = "Close"
                         });
                 });
 
@@ -505,6 +508,12 @@ namespace Template.Infrastructure.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("CssClass")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EntityName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -535,32 +544,62 @@ namespace Template.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Code = "ACTIVE",
-                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "NEW",
+                            CreatedById = "1",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CssClass = "status-success",
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            NameAr = "فعال",
-                            NameEn = "Active"
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "جديدة",
+                            NameEn = "New"
                         },
                         new
                         {
                             Id = 2,
-                            Code = "IN-ACTIVE",
-                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "PENDING",
+                            CreatedById = "1",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CssClass = "status-info",
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            NameAr = "غير فعال",
-                            NameEn = "InActive"
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "قيد الإنتظار",
+                            NameEn = "Pending"
                         },
                         new
                         {
                             Id = 3,
-                            Code = "SUSPENDED",
-                            CreatedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Code = "CLOSED",
+                            CreatedById = "1",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CssClass = "status-warning",
                             IsDeleted = false,
-                            ModifiedDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            NameAr = "موقوف",
-                            NameEn = "Suspended"
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "مغلقة",
+                            NameEn = "Closed"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "COMPLETED",
+                            CreatedById = "1",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CssClass = "status-warning",
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "مكتملة",
+                            NameEn = "Completed"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Code = "REJECTED",
+                            CreatedById = "1",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CssClass = "status-warning",
+                            IsDeleted = false,
+                            ModifiedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            NameAr = "مرفوض",
+                            NameEn = "Rejected"
                         });
                 });
 
