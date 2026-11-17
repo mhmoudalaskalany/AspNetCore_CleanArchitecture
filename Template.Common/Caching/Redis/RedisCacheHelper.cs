@@ -17,8 +17,7 @@ namespace Template.Common.Caching.Redis
             new(AppSettingsConfigurations.ReadConfigurationFromAppSettings);
 
         private static readonly Lazy<ConnectionMultiplexer> Multiplexer =
-            new(() => ConnectionMultiplexer.Connect(Configuration.Value.GetSection("RedisConfig")["StackExchangeConnection"]),
-                LazyThreadSafetyMode.PublicationOnly);
+            new(() => ConnectionMultiplexer.Connect(BuildOptions()), LazyThreadSafetyMode.PublicationOnly);
 
         public static bool Set(string key, object value, string databaseIdKey = null)
         {
@@ -74,6 +73,14 @@ namespace Template.Common.Caching.Redis
             // GetDatabase(int) is a lightweight handle over the shared multiplexer — safe to resolve per call,
             // and this removes the old cross-thread race on the shared static Database field.
             return Multiplexer.Value.GetDatabase(databaseId);
+        }
+
+        private static ConfigurationOptions BuildOptions()
+        {
+            var options = ConfigurationOptions.Parse(Configuration.Value.GetSection("RedisConfig")["StackExchangeConnection"]);
+            // Redis 5 does not answer HELLO, which holds every first connect for the whole connect timeout.
+            options.Protocol = RedisProtocol.Resp2;
+            return options;
         }
     }
 }
