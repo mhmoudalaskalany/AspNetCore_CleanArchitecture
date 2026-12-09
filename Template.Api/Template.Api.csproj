@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
@@ -7,7 +7,8 @@
 		<DocumentationFile>Template.Api.xml</DocumentationFile>
 		<NoWarn>$(NoWarn);NU1903</NoWarn>
 		<WarningsNotAsErrors>$(WarningsNotAsErrors);NU1903</WarningsNotAsErrors>
-	</PropertyGroup>
+	  <UserSecretsId>8be5e9a4-f5a2-43d8-9980-1a50e41e90c6</UserSecretsId>
+  </PropertyGroup>
 
 
 
@@ -19,8 +20,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.9" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

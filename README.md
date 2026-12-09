@@ -1,5 +1,5 @@
-# .NET 9 Clean Architecture
-Clean Architecture For .NET 9 Web Api
+# .NET 10 Clean Architecture
+Clean Architecture For .NET 10 Web Api
 
 ## Architecture Overview
 
@@ -132,9 +132,12 @@ This pattern allows the Application layer to remain decoupled from specific exte
 - [ ] Token Management With Identity Provider with OAuth 2
 # Installation
 
+- install the .NET 10 SDK
 - clone the repository
+- set the secrets that are not committed (JWT keys, SMTP and LDAP settings) using user secrets, for example:
+  `dotnet user-secrets set "Jwt:SecretKey" "<32+ character key>" --project Template.Api`
 - run Update-Database through PMC(Package Manager Console)
 - try login using Username: Admin ; Password:123456
 
 # Releases
-- current release version is 9.1.0
+- current release version is 10.0.0
